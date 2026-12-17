@@ -1,7 +1,7 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
 const { Source, Report } = require("../models");
-const { connectDatabase } = require("./db");
+const { connectDatabase } = require("./database/db");
 
 
 const BASE_LAT = 15.8497;

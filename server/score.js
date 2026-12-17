@@ -25,11 +25,11 @@ function getColor(tds, ph, answers){
     let yesCount = 0;
     if (safeAnswer.toilet){
         yesCount = yesCount + 1;
-        reasons.push("Toliet or septic tank within 15 m");
+        reasons.push("Toilet or septic tank within 15 m");
     }
     if (safeAnswer.cracked){
         yesCount = yesCount+1;
-        reasons.push("Carcked or dirty platform");
+        reasons.push("Cracked or dirty platform");
     }
     if (safeAnswer.cloudy){
         yesCount = yesCount + 1;
@@ -37,7 +37,11 @@ function getColor(tds, ph, answers){
     }
     if (safeAnswer.stagnant){
         yesCount = yesCount +1;
-        reasons.push("Recent diarrhoea or vomiting");
+        reasons.push("Stagnant water open drain nearby");
+    }
+    if(safeAnswer.illness){
+        yesCount = yesCount +1;
+        reasons.push("Illness")
     }
     if(yesCount >=3){
         level = 2

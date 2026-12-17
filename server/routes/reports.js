@@ -10,7 +10,7 @@ router.post("/reports", async function (req, res){
         const issue = req.body.issue;
         const allowedIssues = ["smell","color","illness","other"];
 
-        if (!soruceId || allowedIssues.indexOf(issues) === 1){
+        if (!sourceId || allowedIssues.indexOf(issues) === -1){
             return res.status(400).json({message:"Valid sourceId issue"})
         }
 
@@ -25,7 +25,7 @@ router.post("/reports", async function (req, res){
         const tenMinutesMs = 10 * 60 * 1000;
 
         if (Date.now() - lastTime < tenMinutesMs){
-            return res.ststus(429).json({message: "Please wait sometime"})
+            return res.status(429).json({message: "Please wait sometime"})
         }
 
         recentReportTimes[key]= Date.now();

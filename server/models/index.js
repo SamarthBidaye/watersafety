@@ -6,7 +6,7 @@ const sourceSchema = new mongoose.Schema({
     type:{type:String,required:true},
     village:{type:String,required:true},
     lat:{type:Number,required:true},
-    log:{type:Number,required:true},
+    lng:{type:Number,required:true},
     ph:{type:Number,default:null},
     tds:{type:Number,default:null},
     answers:{
@@ -17,9 +17,9 @@ const sourceSchema = new mongoose.Schema({
         illness:{type:Boolean,default:false}
     },
     color:{type:String,default:"grey"},
-    reason:{type:[String], default:[]},
-    visualSignature:{type:[[Number]],default:[]},
-    latestTestedAt:{type:Date,default:null}
+    reasons:{type:[String], default:[]},
+    visualSignatures:{type:[[Number]],default:[]},
+    lastTestedAt:{type:Date,default:null}
 })
 
 // Report Schema 
@@ -32,8 +32,8 @@ const reportSchema = new mongoose.Schema({
 // Worker Register
 const workerSchema= new mongoose.Schema({
     name: {type: String, required: true , trim: true},
-    email: {type : String, required: true, unique: true, trim: true},
-    passwordHash: {type: String, required : true},
+    email: {type : String, required: true, unique: true, trim: true,lowercase:true},
+    password: {type: String, required : true},
     createdAt: {type: Date, default: Date.now}
 })
 
