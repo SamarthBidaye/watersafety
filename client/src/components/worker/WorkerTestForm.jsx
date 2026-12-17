@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { distanceInMeters } from "../../utils/geo";
 import api, { getApiErrorMessage } from "../../utils/api";
 
+
 const SANITARY_QUESTIONS = {
   toilet: "Toilet or septic tank within 15 m",
   cracked: "Cracked or dirty platform",
@@ -9,6 +10,7 @@ const SANITARY_QUESTIONS = {
   stagnant: "Stagnant water or open drain nearby",
   illness: "Recent diarrhoea or vomiting nearby"
 };
+
 
 export default function WorkerTestForm({ session, onLogout, onSessionExpired }) {
   const [sources, setSources] = useState([]);
@@ -29,6 +31,7 @@ export default function WorkerTestForm({ session, onLogout, onSessionExpired }) 
   });
   const [resultMsg, setResultMsg] = useState("");
 
+
   async function fetchSources() {
     try {
       const res = await api.get("/sources");
@@ -38,9 +41,11 @@ export default function WorkerTestForm({ session, onLogout, onSessionExpired }) 
     }
   }
 
+
   useEffect(() => {
     fetchSources();
   }, []);
+
 
   function handleCaptureGps() {
     setResultMsg("");
@@ -55,9 +60,11 @@ export default function WorkerTestForm({ session, onLogout, onSessionExpired }) 
     );
   }
 
+
   function toggleAnswer(key) {
     setAnswers((prev) => ({ ...prev, [key]: !prev[key] }));
   }
+
 
   async function handleSaveTest(e) {
     e.preventDefault();
@@ -91,17 +98,20 @@ export default function WorkerTestForm({ session, onLogout, onSessionExpired }) 
     }
   }
 
+
   const nearbySources = sources.filter((s) => {
     const dist = distanceInMeters(Number(lat), Number(lng), s.lat, s.lng);
     return !Number.isNaN(dist) && dist <= 150;
   });
   const needsVisitList = sources.filter((s) => s.needsVisit);
 
+
   const inputClass =
     "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none focus:ring-2 focus:ring-[#0f4c5c]/20";
   const labelClass = "mb-1 mt-3 block text-sm font-bold text-slate-800";
   const primaryBtn =
     "rounded-lg bg-[#0f4c5c] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0b3b48] disabled:opacity-50";
+
 
   return (
     <div>
@@ -114,11 +124,13 @@ export default function WorkerTestForm({ session, onLogout, onSessionExpired }) 
         </button>
       </div>
 
+
       <h2 className="mb-3 text-xl font-bold text-slate-900">Field Worker Panel</h2>
       <form onSubmit={handleSaveTest} className="mb-4 rounded-lg border border-slate-200 bg-white p-4">
         <button type="button" onClick={handleCaptureGps} className={primaryBtn}>
           Capture current GPS
         </button>
+
 
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -131,6 +143,7 @@ export default function WorkerTestForm({ session, onLogout, onSessionExpired }) 
           </div>
         </div>
 
+
         <label className={labelClass}>Choose nearby source (within 150 m)</label>
         <select value={selectedSourceId} onChange={(e) => setSelectedSourceId(e.target.value)} className={inputClass}>
           <option value="NEW">+ Add new source</option>
@@ -140,6 +153,7 @@ export default function WorkerTestForm({ session, onLogout, onSessionExpired }) 
             </option>
           ))}
         </select>
+
 
         {selectedSourceId === "NEW" && (
           <div>
@@ -159,11 +173,14 @@ export default function WorkerTestForm({ session, onLogout, onSessionExpired }) 
           </div>
         )}
 
+
         <label className={labelClass}>TDS (ppm)</label>
         <input type="number" value={tds} onChange={(e) => setTds(e.target.value)} className={inputClass} required />
 
+
         <label className={labelClass}>pH</label>
         <input type="number" step="0.1" value={ph} onChange={(e) => setPh(e.target.value)} className={inputClass} required />
+
 
         <div className="my-3 space-y-2">
           {Object.keys(SANITARY_QUESTIONS).map((key) => (
@@ -174,9 +191,11 @@ export default function WorkerTestForm({ session, onLogout, onSessionExpired }) 
           ))}
         </div>
 
+
         <button type="submit" className={primaryBtn}>Save check</button>
         {resultMsg && <p className="mt-2.5 text-sm font-bold text-slate-800">{resultMsg}</p>}
       </form>
+
 
       <div className="rounded-lg border border-slate-200 bg-white p-4">
         <h3 className="mb-2 text-base font-bold text-slate-900">Needs visit (3+ reports in 48 hours)</h3>
