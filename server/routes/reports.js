@@ -10,7 +10,7 @@ router.post("/reports", async function (req, res){
         const issue = req.body.issue;
         const allowedIssues = ["smell","color","illness","other"];
 
-        if (!sourceId || allowedIssues.indexOf(issues) === -1){
+        if (!sourceId || allowedIssues.indexOf(issue) === -1){
             return res.status(400).json({message:"Valid sourceId issue"})
         }
 
