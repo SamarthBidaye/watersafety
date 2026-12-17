@@ -1,6 +1,6 @@
 function getColor(tds, ph, answers){
     const safeAnswer = answers || {};
-    const reason = [];
+    const reasons = [];
     let level = 0;
     // tds mark level based on physical value ( TDS Meter )
     if ( tds > 1000){
@@ -10,7 +10,7 @@ function getColor(tds, ph, answers){
         if (level < 1){
             level = 1
         }
-        reason.push("TDS is above 500 ppm")
+        reasons.push("TDS is above 500 ppm")
     }
 
     // Ph Based test
@@ -19,25 +19,25 @@ function getColor(tds, ph, answers){
         if (level < 1){
             level = 1;
         }
-        reason.push("pH is outside 6.5 to 8.5");
+        reasons.push("pH is outside 6.5 to 8.5");
     }
 
     let yesCount = 0;
     if (safeAnswer.toilet){
         yesCount = yesCount + 1;
-        reason.push("Toliet or septic tank within 15 m");
+        reasons.push("Toliet or septic tank within 15 m");
     }
     if (safeAnswer.cracked){
         yesCount = yesCount+1;
-        reason.push("Carcked or dirty platform");
+        reasons.push("Carcked or dirty platform");
     }
     if (safeAnswer.cloudy){
         yesCount = yesCount + 1;
-        reason.push("Cloudy or smelly water");
+        reasons.push("Cloudy or smelly water");
     }
     if (safeAnswer.stagnant){
         yesCount = yesCount +1;
-        reason.push("Recent diarrhoea or vomiting");
+        reasons.push("Recent diarrhoea or vomiting");
     }
     if(yesCount >=3){
         level = 2
@@ -54,7 +54,7 @@ function getColor(tds, ph, answers){
         color = "yellow";
     }
 
-    return { color : color, reason: reason };
+    return { color : color, reasons: reasons };
 }
 
 module.exports = { getColor };

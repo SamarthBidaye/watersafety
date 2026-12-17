@@ -1,6 +1,6 @@
 const express = require("express");
 const { Source, Report } = require("../models");
-const { getColor } = require("../utils/score");
+const { getColor } = require("../score");
 const { requireWorkerAuth } = require("../middleware/auth");
 
 

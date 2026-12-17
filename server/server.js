@@ -2,7 +2,9 @@ require("dotenv").config();
 const express=require("express");
 const cors=require("cors");
 const {connectDatabase}=require("./database/db");
-const workerRoutes = require("./routes")
+const workerRoutes = require("./routes/worker");
+const sourceRoutes = require("./routes/sources");
+const reportRoutes = require("./routes/reports");
 const app = express();
 app.use(cors())
 app.use(express.json())
@@ -10,9 +12,9 @@ app.use(express.json())
 
 // API ENDPOINTS
 
-app.get("/test",(req,res)=>{
-    res.status(200).json({message: " Water safety API Working"})
-})
+app.use("/api", workerRoutes);
+app.use("/api", sourceRoutes);
+app.use("/api", reportRoutes);
 
 
 const PORT= process.env.PORT || 8765
