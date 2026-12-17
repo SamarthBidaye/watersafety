@@ -1,37 +1,41 @@
-const { worker } = require('cluster');
-const crypto = require('crypto');
-const { json } = require('stream/consumers');
+const { Worker } = require("../models");
 
-const WORKER_CODE = process.env.WORKER_CODE || "SAFETY-LEAP"
-const TOKEN_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000;
 
-function hashPassword(password){
-    const salt = crypto.randomBytes(16).toString("hex");
-    const hash = crypto.scryptSync(password, salt, 64).toString("hex");
-    return salt + ":" + hash;
+const WORKER_CODE = process.env.WORKER_CODE || "watersafety";
+
+
+function isValidWorkerCode(req) {
+  const code = req.header("x-worker-code");
+  return Boolean(code && code === WORKER_CODE);
 }
 
-function verifyPasswword(password, storedHash){
-    const parts = String(storedHash || "").split(":");
-    if (parts.length !== 2){
-        return false;
+
+async function requireWorkerAuth(req, res, next) {
+  if (isValidWorkerCode(req)) {
+    return next();
+  }
+
+
+  const authHeader = req.header("authorization") || "";
+  if (authHeader.startsWith("Bearer ")) {
+    const workerId = authHeader.slice(7).trim();
+    try {
+      const worker = await Worker.findById(workerId);
+      if (worker) {
+        req.worker = worker;
+        return next();
+      }
+    } catch (err) {
+      return res.status(401).json({ message: "Worker login required" });
     }
-    const actualBuf = crypto.scryptSync(password, parts[0], 64);
-    const expectedBuf = Buffer.from(parts[1], "hex");
-    if ( actualBuf.length !== expectedBuf.length){
-        return false;
-    }
-    return crypto.timingSafeEqual(actualBuf, expectedBuf);
+  }
+
+
+  return res.status(401).json({ message: "Worker login required" });
 }
 
-function signToken(workerDoc){
-    const payload = {
-        id: String(workerDoc._id),
-        name:workerDoc.name,
-        email: workerDoc.email,
-        exp: Date.now() + TOKEN_EXPIRY_MS
-    };
-    const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
-    const signature = crypto.createHmac("sha256", WORKER_CODE).update(encoded).digest("base64url");
-    return encoded + "." + signature;
-}
+
+module.exports = {
+  isValidWorkerCode,
+  requireWorkerAuth
+};

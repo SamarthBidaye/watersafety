@@ -2,9 +2,11 @@ require("dotenv").config();
 const express=require("express");
 const cors=require("cors");
 const {connectDatabase}=require("./database/db");
+const workerRoutes = require("./routes")
 const app = express();
 app.use(cors())
 app.use(express.json())
+
 
 // API ENDPOINTS
 

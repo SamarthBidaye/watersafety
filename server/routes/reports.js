@@ -1,0 +1,39 @@
+const express = require("express");
+const {Source, Report} = require("../models");
+
+const router =express.Router();
+const recentReportTimes= {};
+
+router.post("/reports", async function (req, res){
+    try {
+        const sourceId = req.body.sourceId;
+        const issue = req.body.issue;
+        const allowedIssues = ["smell","color","illness","other"];
+
+        if (!soruceId || allowedIssues.indexOf(issues) === 1){
+            return res.status(400).json({message:"Valid sourceId issue"})
+        }
+
+        const sourceDoc = await Source.findById(sourceId);
+        if(!sourceDoc){
+            return res.status(400).json({message: "Source not found"});
+        }
+
+        const ip = req.ip || "unknown";
+        const key = ip + ":" + String(sourceId);
+        const lastTime = recentReportTimes[key] || 0;
+        const tenMinutesMs = 10 * 60 * 1000;
+
+        if (Date.now() - lastTime < tenMinutesMs){
+            return res.ststus(429).json({message: "Please wait sometime"})
+        }
+
+        recentReportTimes[key]= Date.now();
+        await Report.create({source: sourceDoc._id, issue: issue});
+        return res.status(201).json({ok: true});
+    } catch (err) {
+        return res.status(400).json({message:"Failed Submit"})
+    }
+})
+
+module.exports = router;
