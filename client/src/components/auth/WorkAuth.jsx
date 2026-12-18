@@ -12,7 +12,7 @@ export default function WorkerAuth({ t, initialError, onLoginSuccess }) {
         e.preventDefault();
         setAuthError("")
 
-        const endPoint = authMode === "register" ? "api/worker/register" : "api/worker/login"
+        const endPoint = authMode === "register" ? "/workers/register" : "/workers/login"
         const payload = authMode === "register" ?
             { name: workerName, email: email, password: password } : { email: email, password: password }
 
