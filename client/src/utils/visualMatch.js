@@ -11,7 +11,6 @@ function computeSignatureFromSource(element, sourceWidth, sourceHeight) {
   canvas.height = GRID_SIZE;
   const ctx = canvas.getContext("2d");
 
-  // Center-crop to a square so camera and photo aspect ratios align.
   const side = Math.min(sourceWidth, sourceHeight);
   const startX = (sourceWidth - side) / 2;
   const startY = (sourceHeight - side) / 2;
@@ -38,7 +37,6 @@ function computeSignatureFromSource(element, sourceWidth, sourceHeight) {
     hist[HIST_BINS * 2 + bBin] += 1 / pixelCount;
   }
 
-  // Mean-center spatial values so lighting differences matter less, then append color histogram.
   const mean = sum / spatial.length;
   const combined = [];
   for (let i = 0; i < spatial.length; i++) {

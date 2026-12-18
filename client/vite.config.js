@@ -6,10 +6,18 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   devtools: {
     apply: 'serve',
-    
+
   },
   plugins: [react(), tailwindcss(),],
-  server : {
-    allowedHosts : ['5173-kode-ws-a29c5d232.hebbale.academy']
+  server: {
+    host: true,
+    port: 5173,
+    allowedHosts: ['5173-kode-ws-1e021006e.hebbale.academy', '.hebbale.academy'],
+    proxy: {
+      "/api": {
+        target: "http://localhost:5000",
+        changeOrigin: true
+      }
+    }
   }
 })
